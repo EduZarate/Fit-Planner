@@ -171,6 +171,14 @@ textarea.in { height: auto; min-height: 76px; padding: 10px 12px; resize: vertic
 .ritem .open:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
 .ritem .rn { font-weight: 600; }
 .ritem .rw { font-family: var(--font-display); font-weight: 700; font-size: 20px; font-variant-numeric: tabular-nums; }
+.alt { width: 100%; text-align: left; display: grid; grid-template-columns: 48px 1fr auto; gap: 2px 12px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 10px; }
+.alt.best { border-color: var(--accent); background: var(--accent-soft); }
+.alt .thumb { width: 48px; height: 48px; grid-row: 1 / span 3; }
+.alt .an { font-weight: 600; min-width: 0; }
+.alt .aw { grid-row: 1 / span 3; grid-column: 3; text-align: right; font-family: var(--font-display); font-weight: 700; font-size: 20px; font-variant-numeric: tabular-nums; }
+.alt .aw small { display: block; font-family: var(--font-body); font-size: 11px; font-weight: 500; color: var(--muted); }
+.alt .why { font-size: 13px; color: var(--muted); min-width: 0; }
+.alt .warnline { font-size: 12px; color: var(--warn); font-weight: 600; }
 .ritem .swap { grid-column: 4; justify-self: end; border: 0; background: transparent; color: var(--accent); font-size: 13px; font-weight: 600; padding: 4px 0; }
 .sizer { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .sizer .step { width: 44px; height: 44px; font-size: 22px; }
@@ -403,6 +411,56 @@ function newRoutine(jitter) {
   state.routine = { d: today(), ids: buildRoutine(Math.max(state.settings.routineSize || 7, keep.length), jitter, keep) };
   save();
 }
+let altIdx = -1;
+function routineIndex(m) { const r = state.routine; return r && r.d === today() ? r.ids.indexOf(m.id) : -1; }
+/* Alternativas a un aparato ocupado: de más a menos afín (músculo principal, músculos compartidos, mismo tipo, misma zona),
+   sin repetir músculo con el ejercicio anterior o siguiente de la rutina */
+function alternativesFor(i) {
+  const r = state.routine;
+  const ms = r.ids.map((id) => state.machines.find((x) => x.id === id));
+  const cur = ms[i], prev = ms[i - 1], next = ms[i + 1];
+  if (!cur) return [];
+  const cm = musclesOf(cur), main = cm[0];
+  return state.machines
+    .filter((m) => m.id !== cur.id && !r.ids.includes(m.id) && !doneToday(m))
+    .map((m) => {
+      const mm = musclesOf(m), shared = mm.filter((x) => cm.includes(x));
+      const sameType = typeOf(m) === typeOf(cur);
+      let sc = 0;
+      if (main && mm[0] === main) sc += 10;
+      sc += shared.length * 5;
+      if (sameType) sc += 6;
+      if (m.zone === cur.zone) sc += 4;
+      if (m.hist.length) sc += 2;
+      const bad = clash(prev, m) || clash(next, m);
+      if (bad) sc -= 12;
+      const why = sameType ? "Mismo tipo de ejercicio" + (shared.length ? " · " + shared.join(", ") : "")
+        : shared.length ? "Trabaja también: " + shared.join(", ")
+        : m.zone === cur.zone ? "Misma zona: " + m.zone.toLowerCase() : "Otra zona: " + m.zone.toLowerCase();
+      return { m, sc, why, bad };
+    })
+    .sort((a, b) => b.sc - a.sc || b.m.hist.length - a.m.hist.length)
+    .slice(0, 7);
+}
+function renderAlt() {
+  const r = state.routine;
+  const cur = r && state.machines.find((x) => x.id === r.ids[altIdx]);
+  if (!cur) { sheetMode = "routine"; return renderRoutine(); }
+  const alts = alternativesFor(altIdx);
+  $("#sheet").innerHTML = `<div class="wrap">
+    <div class="sheethead"><button class="iconbtn" data-act="back">← Volver</button></div>
+    <div style="display:grid;gap:6px"><div class="kicker">Aparato ocupado</div><h3>${esc(cur.name)}</h3>${muscHtml(cur)}</div>
+    <p class="hint">Estas son las alternativas, de más a menos parecidas a lo que tocaba. Toca una para ponerla en su lugar. Si prefieres esperar, déjalo para el final de la rutina.</p>
+    <div class="rlist">${alts.length ? alts.map((a, k) => `<button class="alt ${k === 0 ? "best" : ""}" data-act="rpick" data-id="${a.m.id}">
+        <span class="thumb">${pic(a.m)}</span>
+        <span class="an">${esc(a.m.name)}${k === 0 ? ` <span class="pill up">Mejor opción</span>` : ""}</span>
+        <span class="why">${esc(a.why)}</span>
+        ${a.bad ? `<span class="warnline">Repite músculo con el ejercicio de al lado</span>` : `<span class="why">${a.m.hist.length ? a.m.hist.length + " registro" + (a.m.hist.length === 1 ? "" : "s") : "Sin registros todavía"}</span>`}
+        <span class="aw">${a.m.w == null ? "—" : esc(fmt(a.m.w))}<small>${a.m.w == null ? "sin peso" : "kg"}</small></span>
+      </button>`).join("") : `<p class="hint">No hay más aparatos libres en tu lista. Puedes dejarlo para el final.</p>`}</div>
+    <button class="btn" data-act="rlast">Dejarlo para el final</button>
+  </div>`;
+}
 function swapIn(i) {
   const r = state.routine; const ms = r.ids.map((id) => state.machines.find((x) => x.id === id));
   const prev = ms[i - 1], next = ms[i + 1], cur = ms[i];
@@ -627,7 +685,7 @@ function renderRoutine() {
         <span class="thumb">${pic(m)}</span>
         <button class="open" data-act="ropen" data-id="${m.id}"><span class="rn">${esc(m.name)}</span>${muscHtml(m)}<span class="hint">${m.hist.length ? m.hist.length + " registro" + (m.hist.length === 1 ? "" : "s") : "Sin registros todavía"}</span></button>
         <span class="rw">${m.w == null ? "—" : esc(fmt(m.w)) + " kg"}</span>
-        ${doneToday(m) ? "" : `<button class="swap" data-act="rswap" data-i="${i}">Cambiar</button>`}
+        ${doneToday(m) ? "" : `<button class="swap" data-act="ralt" data-i="${i}">¿Ocupado?</button>`}
       </div>`).join("")}</div>
     <div class="panel">
       <div class="sizer"><span>Ejercicios por sesión</span><span style="display:flex;align-items:center;gap:8px"><button class="step" data-act="rless" aria-label="Menos ejercicios">−</button><b>${size}</b><button class="step" data-act="rmore" aria-label="Más ejercicios">+</button></span></div>
@@ -936,6 +994,7 @@ function renderSheet() {
   const sh = $("#sheet");
   if (sheetMode === "settings") return renderSettings();
   if (sheetMode === "routine") return renderRoutine();
+  if (sheetMode === "alt") return renderAlt();
   if (sheetMode === "stats") return renderStats();
   const m = sheetMode === "new" ? null : state.machines.find((x) => x.id === openId);
   if (sheetMode === "edit" || sheetMode === "new") {
@@ -965,6 +1024,7 @@ function renderSheet() {
     <div class="sheethead"><button class="iconbtn" data-act="back">← Volver</button><button class="iconbtn" data-act="edit">Editar</button></div>
     <div style="display:grid;gap:6px"><div class="kicker">${esc(m.zone)}${fromRoutine ? " · Rutina de hoy" : ""}</div><h3>${esc(m.name)}</h3>${muscHtml(m)}</div>
     ${fromRoutine ? nextHtml(m) : ""}
+    ${fromRoutine && !doneToday(m) && routineIndex(m) >= 0 ? `<button class="btn ghost" data-act="ralt" data-i="${routineIndex(m)}">¿Está ocupado? Ver alternativas</button>` : ""}
     <div class="panel">
       <div class="hero ${photoUrl(m) ? "" : "icon"}">${pic(m)}</div>
       <div class="photoacts">
@@ -1072,6 +1132,7 @@ $("#celebrate").addEventListener("click", (e) => { if (e.target.closest("[data-c
 $("#btnSettings").addEventListener("click", () => openSheet(null, "settings"));
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#sheet").hidden) back(); });
 function back() {
+  if (sheetMode === "alt") { sheetMode = "routine"; fromRoutine = false; openId = null; renderSheet(); $("#sheet").scrollTop = 0; return; }
   if (sheetMode === "edit") { sheetMode = "view"; confirmDel = false; renderSheet(); }
   else if (sheetMode === "view" && fromRoutine) { fromRoutine = false; openId = null; suggestion = null; sheetMode = "routine"; renderSheet(); $("#sheet").scrollTop = 0; }
   else closeSheet();
@@ -1092,7 +1153,9 @@ sh.addEventListener("click", (e) => {
   if (act === "logout") { sb.auth.signOut().finally(() => { sbUser = null; try { localStorage.removeItem(LS_KEY); localStorage.removeItem("fp-sin-cuenta"); } catch (e) {} location.reload(); }); return; }
   if (act === "reroll") { newRoutine(6); return renderSheet(); }
   if (act === "rmore" || act === "rless") { state.settings.routineSize = Math.min(15, Math.max(3, (state.settings.routineSize || 7) + (act === "rmore" ? 1 : -1))); newRoutine(0); return renderSheet(); }
-  if (act === "rswap") { swapIn(Number(b.dataset.i)); return renderSheet(); }
+  if (act === "ralt") { altIdx = Number(b.dataset.i); sheetMode = "alt"; renderSheet(); $("#sheet").scrollTop = 0; return; }
+  if (act === "rpick") { const r = state.routine; if (r && r.ids[altIdx] != null) { r.ids[altIdx] = b.dataset.id; save(); } sheetMode = "routine"; fromRoutine = false; openId = null; renderSheet(); toast("Cambiado. Lo ves en tu rutina."); return; }
+  if (act === "rlast") { const r = state.routine; if (r && r.ids[altIdx] != null) { const [x] = r.ids.splice(altIdx, 1); r.ids.push(x); save(); } sheetMode = "routine"; fromRoutine = false; openId = null; renderSheet(); toast("Lo dejas para el final."); return; }
   if (act === "ropen" || act === "rnext") { openSheet(b.dataset.id, "view", true); return; }
   if (!m) return;
   const inc = incOf(m);
@@ -1233,7 +1296,7 @@ connect();
 
 <script>
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js?v=3cec0872c3").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js?v=6a842af848").catch(() => {}));
 }
 try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
 </script>
