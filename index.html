@@ -342,7 +342,7 @@ const ICON_RULES = [
   ["deltoides posterior|rear delt", "reardelt"], ["jalon|pulldown", "pulldown"], ["fondo|dip", "dips"], ["dominada|pull ?up", "pullup"],
   ["femoral|leg curl", "legcurl"], ["triceps", "triceps"], ["curl|biceps", "curl"], ["remo|row", "row"],
   ["inclin", "incline"], ["hombro|shoulder|militar", "shoulder"], ["lateral", "lateral"],
-  ["contractor|pec deck|apertur|fly", "fly"], ["cruce|polea|cable", "cable"], ["prensa|leg press", "legpress"],
+  ["contractor|pec deck|apertur|fly", "fly"], ["cruce.*alta", "cablehi"], ["cruce.*media", "cablemid"], ["cruce.*baja", "cablelo"], ["cruce|polea|cable", "cable"], ["prensa|leg press", "legpress"],
   ["cuadriceps|leg ext", "legext"], ["gemelo|calf|pantorr", "calf"], ["sentadilla|multipower|squat|hack|smith", "squat"],
   ["abductor", "abd"], ["aductor", "add"], ["gluteo|patada|kickback|hip", "glute"], ["abdominal|crunch", "crunch"],
   ["rotacion|torso", "rotation"], ["lumbar|back ext", "backext"], ["press|pecho|chest", "press"]
@@ -389,6 +389,24 @@ const MUSCLES = {
 const musclesOf = (m) => (Array.isArray(m.muscles) && m.muscles.length ? m.muscles : MUSCLES[typeOf(m)] || []);
 const clash = (a, b) => { if (!a || !b) return false; const mb = musclesOf(b); return musclesOf(a).some((x) => mb.includes(x)); };
 const muscHtml = (m) => { const ms = musclesOf(m); return ms.length ? `<span class="musc">${ms.map((x) => `<span>${esc(x)}</span>`).join("")}</span>` : ""; };
+/* Cruce de poleas: altura de la polea (alta, media, baja) */
+const CAB_FRAME = (y) => R("m1", 3, 1, 5, 60, 2) + R("m1", 56, 1, 5, 60, 2) + `<circle class="m2" cx="6" cy="${y}" r="3.8"/><circle class="m2" cx="58" cy="${y}" r="3.8"/>`;
+const CAB_BODY = HEAD(32, 11) + TORSO([[32, 21], [32, 38]]) + LEGS([[[32, 38], [27, 58]], [[32, 38], [37, 58]]]);
+ICONS.cablehi = CAB_FRAME(8) + SL([[8, 9], [16, 16]], 1.6) + SL([[56, 9], [48, 16]], 1.6) + CAB_BODY
+  + GH([[[27, 23], [18, 18], [11, 12]], [[37, 23], [46, 18], [53, 12]]])
+  + ARMS([[[27, 23], [24, 31], [29, 38]], [[37, 23], [40, 31], [35, 38]]]) + AR(11, 26, 19, 38) + AR(53, 26, 45, 38);
+ICONS.cablemid = CAB_FRAME(28) + SL([[8, 28], [16, 27]], 1.6) + SL([[56, 28], [48, 27]], 1.6) + CAB_BODY
+  + GH([[[27, 23], [18, 26], [11, 28]], [[37, 23], [46, 26], [53, 28]]])
+  + ARMS([[[27, 23], [24, 30], [30, 34]], [[37, 23], [40, 30], [34, 34]]]) + AR(12, 44, 21, 44) + AR(52, 44, 43, 44);
+ICONS.cablelo = CAB_FRAME(54) + SL([[8, 52], [12, 46]], 1.6) + SL([[56, 52], [52, 46]], 1.6) + CAB_BODY
+  + GH([[[27, 23], [20, 34], [13, 45]], [[37, 23], [44, 34], [51, 45]]])
+  + ARMS([[[27, 23], [21, 30], [27, 19]], [[37, 23], [43, 30], [37, 19]]]) + AR(11, 40, 17, 28) + AR(53, 40, 47, 28);
+Object.assign(MUSCLES, { cablehi: ["pecho"], cablemid: ["pecho"], cablelo: ["pecho", "hombro"] });
+Object.assign(TIPS, {
+  cablehi: ["Polea en lo alto y un pie adelantado para estabilizarte", "Lleva las manos hacia abajo y juntas, delante de la cadera", "Aprieta el pecho al juntar y vuelve despacio"],
+  cablemid: ["Polea a la altura del pecho y un pie adelantado", "Junta las manos delante del pecho con los codos algo flexionados", "Aguanta un segundo apretando y abre sin pasar los hombros"],
+  cablelo: ["Polea abajo y un pie adelantado para estabilizarte", "Sube las manos hacia delante, a la altura de la barbilla", "Controla la bajada sin que las placas choquen"]
+});
 
 /* Rutina: primero lo que menos has hecho, sin repetir músculo con el ejercicio anterior, repartiendo zonas */
 function buildRoutine(n, jitter, keep) {
@@ -1361,7 +1379,7 @@ connect();
 
 <script>
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js?v=0ff394e21c").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js?v=f07e36bf35").catch(() => {}));
 }
 try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
 </script>
