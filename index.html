@@ -528,7 +528,8 @@ function metrics() {
     }
   });
   const dayList = Object.keys(days).sort();
-  const weeks = new Set(dayList.map(weekStart));
+  const weak = new Set(state.flags?.weak || []);
+  const weeks = new Set(dayList.filter((d) => !weak.has(d)).map(weekStart));
   const thisWeek = weekStart(today());
   let streak = 0; let w = parseD(thisWeek);
   if (!weeks.has(thisWeek)) w = new Date(w.getTime() - 7 * DAY);
@@ -710,6 +711,7 @@ function renderRoutine() {
         <span class="rw">${m.w == null ? "—" : esc(fmt(m.w)) + " kg"}</span>
         ${doneToday(m) ? "" : `<button class="swap" data-act="ralt" data-i="${i}">¿Ocupado?</button>`}
       </div>`).join("")}</div>
+    ${state.flags.cutDay === state.routine.d ? `<div class="panel"><p class="hint">✂️ Cortaste el entrenamiento de hoy. Lo hecho ya cuenta; el bonus de rutina completa no.</p></div>` : doneN >= 1 && doneN < ms.length ? `<button class="btn" data-act="rcut">✂️ Cortar entrenamiento</button>` : ""}
     <div class="panel">
       <div class="sizer"><span>Ejercicios por sesión</span><span style="display:flex;align-items:center;gap:8px"><button class="step" data-act="rless" aria-label="Menos ejercicios">−</button><b>${size}</b><button class="step" data-act="rmore" aria-label="Más ejercicios">+</button></span></div>
       <p class="hint">Al cambiar el número se genera una propuesta nueva. Lo que ya hayas hecho hoy se queda apuntado.</p>
@@ -1186,6 +1188,16 @@ sh.addEventListener("click", (e) => {
   if (act === "rmore" || act === "rless") { state.settings.routineSize = Math.min(15, Math.max(3, (state.settings.routineSize || 7) + (act === "rmore" ? 1 : -1))); newRoutine(0); return renderSheet(); }
   if (act === "ralt") { altIdx = Number(b.dataset.i); sheetMode = "alt"; renderSheet(); $("#sheet").scrollTop = 0; return; }
   if (act === "rpick") { const r = state.routine; if (r && r.ids[altIdx] != null) { r.ids[altIdx] = b.dataset.id; save(); } sheetMode = "routine"; fromRoutine = false; openId = null; renderSheet(); toast("Cambiado. Lo ves en tu rutina."); return; }
+  if (act === "rcut") {
+    const ms = routineMachines(); if (!ms) return;
+    const n = ms.filter(doneToday).length, half = n >= Math.ceil(ms.length / 2);
+    const xp = n * 15;
+    if (!confirm("¿Cortar el entrenamiento? Llevas " + n + " de " + ms.length + ". Conservas el XP de lo hecho, pero pierdes el bonus de rutina completa (+30 XP)" + (half ? "." : " y esta sesión no cuenta para tu racha semanal (hace falta al menos la mitad)."))) return;
+    state.flags.cutDay = state.routine.d;
+    state.flags.weak = (state.flags.weak || []).filter((d) => d !== state.routine.d);
+    if (!half) state.flags.weak.push(state.routine.d);
+    save(); renderSheet(); toast("Entrenamiento cortado. ¡Mañana más!"); return;
+  }
   if (act === "rlast") { const r = state.routine; if (r && r.ids[altIdx] != null) { const [x] = r.ids.splice(altIdx, 1); r.ids.push(x); save(); } sheetMode = "routine"; fromRoutine = false; openId = null; renderSheet(); toast("Lo dejas para el final."); return; }
   if (act === "ropen" || act === "rnext") { openSheet(b.dataset.id, "view", true); return; }
   if (!m) return;
@@ -1381,7 +1393,7 @@ connect();
 
 <script>
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js?v=ff318d7cf9").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js?v=c067e2f017").catch(() => {}));
 }
 try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
 </script>
