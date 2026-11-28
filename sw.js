@@ -1,5 +1,5 @@
 // Funciona sin conexión: guarda la app y las fuentes en caché
-const CACHE = "pesos-6a842af848";
+const CACHE = "pesos-ff318d7cf9";
 const CORE = ["./", "index.html", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "icon-180.png"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
@@ -8,7 +8,7 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   const isPage = req.mode === "navigate";
-  const isFont = /fonts\.(googleapis|gstatic)\.com$/.test(url.hostname);
+  const isFont = /^(fonts\.(googleapis|gstatic)\.com|cdn\.jsdelivr\.net)$/.test(url.hostname);
   if (url.origin !== location.origin && !isFont) return;
   if (isPage) {
     // red primero para recibir actualizaciones; sin conexión, la copia guardada
