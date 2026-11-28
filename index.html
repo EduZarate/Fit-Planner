@@ -13,7 +13,9 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-<script>window.FP_STANDALONE = true; window.FP_IMPORTS = {"2026-11-07": [{"name": "Prensa de piernas", "zone": "Piernas", "w": 80, "hist": [{"d": "2026-11-07", "w": 80, "done": true}]}, {"name": "Jalón al pecho (agarre abierto)", "match": ["Jalón al pecho"], "zone": "Espalda", "w": 34.3, "hist": [{"d": "2026-11-07", "w": 34.3, "done": false}]}, {"name": "Jalón al pecho (agarre medio)", "after": "Jalón al pecho (agarre abierto)", "zone": "Espalda", "w": 32, "hist": [{"d": "2026-11-07", "w": 32, "done": false}]}, {"name": "Jalón al pecho (agarre cerrado)", "after": "Jalón al pecho (agarre medio)", "zone": "Espalda", "w": 32, "hist": [{"d": "2026-11-07", "w": 32, "done": false}]}, {"name": "Press de pecho", "zone": "Pecho", "w": 27.3, "hist": [{"d": "2026-11-07", "w": 27.3, "done": true}]}, {"name": "Deltoides posterior a 1 brazo (máquina de pecho)", "after": "Deltoides posterior", "zone": "Hombros", "w": 25, "hist": [{"d": "2026-11-07", "w": 25, "done": false}]}, {"name": "Curl de bíceps", "zone": "Brazos", "w": 14, "hist": [{"d": "2026-11-07", "w": 14, "done": false}]}, {"name": "Extensión de cuádriceps", "zone": "Piernas", "w": 20.3, "hist": [{"d": "2026-11-07", "w": 20.3, "done": true}]}, {"name": "Press de hombros", "zone": "Hombros", "w": 14, "hist": [{"d": "2026-11-07", "w": 14, "done": false}]}], "2026-11-28": [{"name": "Remo sentado divergente", "after": "Remo sentado", "zone": "Espalda"}], "2026-11-28b": [{"name": "Jalón al pecho divergente", "after": "Jalón al pecho (agarre cerrado)", "zone": "Espalda"}, {"name": "Abdominales (máquina 2)", "after": "Abdominales (crunch)", "zone": "Core"}], "2026-11-28c": [{"name": "Cruce de poleas (polea alta)", "match": ["Cruce de poleas"], "zone": "Pecho"}, {"name": "Cruce de poleas (polea media)", "after": "Cruce de poleas (polea alta)", "zone": "Pecho"}, {"name": "Cruce de poleas (polea baja)", "after": "Cruce de poleas (polea media)", "zone": "Pecho"}]};</script>
+<script>window.FP_STANDALONE = true; window.FP_IMPORTS = {"2026-11-28": [{"name": "Remo sentado divergente", "after": "Remo sentado", "zone": "Espalda"}], "2026-11-28b": [{"name": "Jalón al pecho divergente", "after": "Jalón al pecho (agarre cerrado)", "zone": "Espalda"}, {"name": "Abdominales (máquina 2)", "after": "Abdominales (crunch)", "zone": "Core"}], "2026-11-28c": [{"name": "Cruce de poleas (polea alta)", "match": ["Cruce de poleas"], "zone": "Pecho"}, {"name": "Cruce de poleas (polea media)", "after": "Cruce de poleas (polea alta)", "zone": "Pecho"}, {"name": "Cruce de poleas (polea baja)", "after": "Cruce de poleas (polea media)", "zone": "Pecho"}]};</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>window.FP_SB_URL = "https://ixxtmrbhnhxvzdbaorst.supabase.co"; window.FP_SB_KEY = "sb_publishable_cDOW27mvyBcxCG6yQv0KGg_qT8yL2X5";</script>
 </head>
 <body>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -887,7 +889,7 @@ function showLogin(msg) {
     const say = (t) => { const m = $("#lMsg"); m.textContent = t; m.hidden = false; };
     say(mode === "in" ? "Entrando…" : "Creando tu cuenta…");
     try {
-      const r = mode === "in" ? await sb.auth.signInWithPassword({ email, password }) : await sb.auth.signUp({ email, password });
+      const r = mode === "in" ? await sb.auth.signInWithPassword({ email, password }) : await sb.auth.signUp({ email, password, options: { emailRedirectTo: location.origin + location.pathname } });
       if (r.error) {
         const m = r.error.message || "";
         say(/invalid login/i.test(m) ? "Email o contraseña incorrectos." : /not confirmed/i.test(m) ? "Falta confirmar tu email: abre el correo que te enviamos y pulsa el enlace. Luego vuelve y pulsa Entrar." : /already registered/i.test(m) ? "Ese email ya tiene cuenta. Pulsa Entrar." : "No se pudo: " + m);
@@ -1379,7 +1381,7 @@ connect();
 
 <script>
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js?v=f07e36bf35").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js?v=ff318d7cf9").catch(() => {}));
 }
 try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
 </script>
