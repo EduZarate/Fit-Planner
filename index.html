@@ -13,7 +13,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-<script>window.FP_STANDALONE = true; window.FP_IMPORTS = {"2026-11-07": [{"name": "Prensa de piernas", "zone": "Piernas", "w": 80, "hist": [{"d": "2026-11-07", "w": 80, "done": true}]}, {"name": "Jalón al pecho (agarre abierto)", "match": ["Jalón al pecho"], "zone": "Espalda", "w": 34.3, "hist": [{"d": "2026-11-07", "w": 34.3, "done": false}]}, {"name": "Jalón al pecho (agarre medio)", "after": "Jalón al pecho (agarre abierto)", "zone": "Espalda", "w": 32, "hist": [{"d": "2026-11-07", "w": 32, "done": false}]}, {"name": "Jalón al pecho (agarre cerrado)", "after": "Jalón al pecho (agarre medio)", "zone": "Espalda", "w": 32, "hist": [{"d": "2026-11-07", "w": 32, "done": false}]}, {"name": "Press de pecho", "zone": "Pecho", "w": 27.3, "hist": [{"d": "2026-11-07", "w": 27.3, "done": true}]}, {"name": "Deltoides posterior a 1 brazo (máquina de pecho)", "after": "Deltoides posterior", "zone": "Hombros", "w": 25, "hist": [{"d": "2026-11-07", "w": 25, "done": false}]}, {"name": "Curl de bíceps", "zone": "Brazos", "w": 14, "hist": [{"d": "2026-11-07", "w": 14, "done": false}]}, {"name": "Extensión de cuádriceps", "zone": "Piernas", "w": 20.3, "hist": [{"d": "2026-11-07", "w": 20.3, "done": true}]}, {"name": "Press de hombros", "zone": "Hombros", "w": 14, "hist": [{"d": "2026-11-07", "w": 14, "done": false}]}]};</script>
+<script>window.FP_STANDALONE = true; window.FP_IMPORTS = {"2026-11-07": [{"name": "Prensa de piernas", "zone": "Piernas", "w": 80, "hist": [{"d": "2026-11-07", "w": 80, "done": true}]}, {"name": "Jalón al pecho (agarre abierto)", "match": ["Jalón al pecho"], "zone": "Espalda", "w": 34.3, "hist": [{"d": "2026-11-07", "w": 34.3, "done": false}]}, {"name": "Jalón al pecho (agarre medio)", "after": "Jalón al pecho (agarre abierto)", "zone": "Espalda", "w": 32, "hist": [{"d": "2026-11-07", "w": 32, "done": false}]}, {"name": "Jalón al pecho (agarre cerrado)", "after": "Jalón al pecho (agarre medio)", "zone": "Espalda", "w": 32, "hist": [{"d": "2026-11-07", "w": 32, "done": false}]}, {"name": "Press de pecho", "zone": "Pecho", "w": 27.3, "hist": [{"d": "2026-11-07", "w": 27.3, "done": true}]}, {"name": "Deltoides posterior a 1 brazo (máquina de pecho)", "after": "Deltoides posterior", "zone": "Hombros", "w": 25, "hist": [{"d": "2026-11-07", "w": 25, "done": false}]}, {"name": "Curl de bíceps", "zone": "Brazos", "w": 14, "hist": [{"d": "2026-11-07", "w": 14, "done": false}]}, {"name": "Extensión de cuádriceps", "zone": "Piernas", "w": 20.3, "hist": [{"d": "2026-11-07", "w": 20.3, "done": true}]}, {"name": "Press de hombros", "zone": "Hombros", "w": 14, "hist": [{"d": "2026-11-07", "w": 14, "done": false}]}], "2026-11-28": [{"name": "Remo sentado divergente", "after": "Remo sentado", "zone": "Espalda"}], "2026-11-28b": [{"name": "Jalón al pecho divergente", "after": "Jalón al pecho (agarre cerrado)", "zone": "Espalda"}, {"name": "Abdominales (máquina 2)", "after": "Abdominales (crunch)", "zone": "Core"}], "2026-11-28c": [{"name": "Cruce de poleas (polea alta)", "match": ["Cruce de poleas"], "zone": "Pecho"}, {"name": "Cruce de poleas (polea media)", "after": "Cruce de poleas (polea alta)", "zone": "Pecho"}, {"name": "Cruce de poleas (polea baja)", "after": "Cruce de poleas (polea media)", "zone": "Pecho"}]};</script>
 </head>
 <body>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -171,6 +171,9 @@ textarea.in { height: auto; min-height: 76px; padding: 10px 12px; resize: vertic
 .ritem .open:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
 .ritem .rn { font-weight: 600; }
 .ritem .rw { font-family: var(--font-display); font-weight: 700; font-size: 20px; font-variant-numeric: tabular-nums; }
+.brow { display: grid; grid-template-columns: 64px 1fr; gap: 10px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 8px; }
+.brow img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; display: block; background: var(--accent-soft); }
+.brow select { min-width: 0; }
 .alt { width: 100%; text-align: left; display: grid; grid-template-columns: 48px 1fr auto; gap: 2px 12px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 10px; }
 .alt.best { border-color: var(--accent); background: var(--accent-soft); }
 .alt .thumb { width: 48px; height: 48px; grid-row: 1 / span 3; }
@@ -270,13 +273,13 @@ textarea.in { height: auto; min-height: 76px; padding: 10px 12px; resize: vertic
 "use strict";
 const ZONES = ["Pecho", "Espalda", "Hombros", "Brazos", "Piernas", "Glúteos", "Core", "Otros"];
 const PRESET = [
-  ["Pecho", "Press de pecho"], ["Pecho", "Press inclinado"], ["Pecho", "Contractor (pec deck)"], ["Pecho", "Cruce de poleas"],
-  ["Espalda", "Jalón al pecho"], ["Espalda", "Remo sentado"], ["Espalda", "Remo bajo en polea"], ["Espalda", "Dominadas asistidas"], ["Espalda", "Extensión lumbar"],
+  ["Pecho", "Press de pecho"], ["Pecho", "Press inclinado"], ["Pecho", "Contractor (pec deck)"], ["Pecho", "Cruce de poleas (polea alta)"], ["Pecho", "Cruce de poleas (polea media)"], ["Pecho", "Cruce de poleas (polea baja)"],
+  ["Espalda", "Jalón al pecho"], ["Espalda", "Jalón al pecho divergente"], ["Espalda", "Remo sentado"], ["Espalda", "Remo sentado divergente"], ["Espalda", "Remo bajo en polea"], ["Espalda", "Dominadas asistidas"], ["Espalda", "Extensión lumbar"],
   ["Hombros", "Press de hombros"], ["Hombros", "Elevaciones laterales"], ["Hombros", "Deltoides posterior"],
   ["Brazos", "Curl de bíceps"], ["Brazos", "Extensión de tríceps"], ["Brazos", "Fondos asistidos"], ["Brazos", "Tríceps en polea"],
   ["Piernas", "Prensa de piernas"], ["Piernas", "Extensión de cuádriceps"], ["Piernas", "Curl femoral sentado"], ["Piernas", "Curl femoral tumbado"], ["Piernas", "Gemelos"], ["Piernas", "Sentadilla en multipower"],
   ["Glúteos", "Abductores"], ["Glúteos", "Aductores"], ["Glúteos", "Patada de glúteo"],
-  ["Core", "Abdominales (crunch)"], ["Core", "Rotación de torso"]
+  ["Core", "Abdominales (crunch)"], ["Core", "Abdominales (máquina 2)"], ["Core", "Rotación de torso"]
 ];
 const LS_KEY = "pesos-aparato-v1";
 /* Ilustraciones propias 64×64: aparato en gris (bastidor, almohadillas, pila de pesas), persona en azul con la posición inicial en tenue y la final en sólido, flecha naranja del movimiento */
@@ -995,6 +998,7 @@ function renderSheet() {
   if (sheetMode === "settings") return renderSettings();
   if (sheetMode === "routine") return renderRoutine();
   if (sheetMode === "alt") return renderAlt();
+  if (sheetMode === "photos") return renderPhotoBatch();
   if (sheetMode === "stats") return renderStats();
   const m = sheetMode === "new" ? null : state.machines.find((x) => x.id === openId);
   if (sheetMode === "edit" || sheetMode === "new") {
@@ -1094,6 +1098,11 @@ function renderSettings() {
       ${sbUser ? `<p class="hint">Sincronizado como <b>${esc(sbUser.email || "")}</b>. Tus datos y fotos se guardan en la nube y los ves en cualquier dispositivo.</p><button class="btn" type="button" data-act="logout">Cerrar sesión</button>`
         : `<p class="hint">Ahora mismo los datos se guardan solo en este dispositivo. Inicia sesión para tenerlos a salvo en la nube y en todos tus dispositivos.</p><button class="btn primary" type="button" data-act="login">Iniciar sesión o crear cuenta</button>`}
     </div>
+    <div class="panel">
+      <h4>Fotos de los aparatos</h4>
+      <p class="hint">Elige varias fotos de golpe y asigna cada una a su aparato. ${window.FP_STANDALONE ? "Se guardan solo en este dispositivo." : "Se guardan en tu cuenta de Claude."}</p>
+      <label class="btn filebtn">🖼 Añadir varias fotos<input type="file" id="multiPhotoIn" accept="image/*" multiple></label>
+    </div>
     <div class="panel" ${window.FP_STANDALONE ? "" : "hidden"}>
       <h4>Copia de seguridad</h4>
       <p class="hint">Tus datos viven en este móvil. Exporta una copia de vez en cuando (incluye las fotos) y guárdala en tu nube o envíatela. Con "Importar" la recuperas aquí o en otro dispositivo.</p>
@@ -1132,6 +1141,7 @@ $("#celebrate").addEventListener("click", (e) => { if (e.target.closest("[data-c
 $("#btnSettings").addEventListener("click", () => openSheet(null, "settings"));
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#sheet").hidden) back(); });
 function back() {
+  if (sheetMode === "photos") { (batch || []).forEach((b) => URL.revokeObjectURL(b.url)); batch = null; sheetMode = "settings"; renderSheet(); $("#sheet").scrollTop = 0; return; }
   if (sheetMode === "alt") { sheetMode = "routine"; fromRoutine = false; openId = null; renderSheet(); $("#sheet").scrollTop = 0; return; }
   if (sheetMode === "edit") { sheetMode = "view"; confirmDel = false; renderSheet(); }
   else if (sheetMode === "view" && fromRoutine) { fromRoutine = false; openId = null; suggestion = null; sheetMode = "routine"; renderSheet(); $("#sheet").scrollTop = 0; }
@@ -1149,6 +1159,7 @@ sh.addEventListener("click", (e) => {
     state.machines = state.machines.filter((x) => x.id !== m.id); save(); toast("Aparato borrado"); return closeSheet();
   }
   if (act === "export") { exportBackup(); return; }
+  if (act === "photosave") { saveBatch(); return; }
   if (act === "login") { closeSheet(); showLogin(); return; }
   if (act === "logout") { sb.auth.signOut().finally(() => { sbUser = null; try { localStorage.removeItem(LS_KEY); localStorage.removeItem("fp-sin-cuenta"); } catch (e) {} location.reload(); }); return; }
   if (act === "reroll") { newRoutine(6); return renderSheet(); }
@@ -1213,6 +1224,58 @@ async function importBackup(file) {
     state = migrate(data.state); save(); closeSheet(); toast("Copia importada");
   } catch (e) { toast("Ese archivo no es una copia válida de la app"); }
 }
+/* Varias fotos a la vez: cada una se asigna a un aparato */
+let batch = null;
+function guessMachine(fileName) {
+  const base = norm(fileName.replace(/\.[a-z0-9]+$/i, "")).replace(/[^a-z]+/g, " ").trim();
+  if (base.length < 4) return "";
+  const hit = state.machines.find((m) => { const n = norm(m.name).replace(/[^a-z]+/g, " ").trim(); return n === base || n.includes(base) || (base.includes(n) && n.length > 5); });
+  return hit ? hit.id : "";
+}
+function startBatch(files) {
+  const used = new Set();
+  batch = files.map((f) => { let mid = guessMachine(f.name); if (mid && used.has(mid)) mid = ""; if (mid) used.add(mid); return { file: f, url: URL.createObjectURL(f), mid }; });
+  sheetMode = "photos"; renderSheet(); $("#sheet").scrollTop = 0;
+}
+function renderPhotoBatch() {
+  if (!batch) { sheetMode = "settings"; return renderSettings(); }
+  const n = batch.filter((b) => b.mid).length;
+  const opts = (sel) => `<option value="">— elegir aparato —</option>` + ZONES.map((z) => { const ms = state.machines.filter((m) => m.zone === z); return ms.length ? `<optgroup label="${esc(z)}">${ms.map((m) => `<option value="${m.id}" ${m.id === sel ? "selected" : ""}>${esc(m.name)}</option>`).join("")}</optgroup>` : ""; }).join("");
+  $("#sheet").innerHTML = `<div class="wrap">
+    <div class="sheethead"><button class="iconbtn" data-act="back">← Volver</button></div>
+    <div><div class="kicker">${batch.length} ${batch.length === 1 ? "foto" : "fotos"}</div><h3>Asigna cada foto a su aparato</h3></div>
+    <p class="hint">Elige el aparato de cada foto. Las que dejes sin aparato no se guardan. Si un aparato ya tenía foto, se reemplaza.</p>
+    <div class="rlist">${batch.map((b, i) => `<div class="brow"><img src="${esc(b.url)}" alt="Foto ${i + 1}"><select class="in" data-bi="${i}" aria-label="Aparato de la foto ${i + 1}">${opts(b.mid)}</select></div>`).join("")}</div>
+    <button class="btn primary" id="photoSaveBtn" data-act="photosave" ${n ? "" : "disabled"}>${n ? "Guardar " + n + (n === 1 ? " foto" : " fotos") : "Elige al menos un aparato"}</button>
+  </div>`;
+}
+async function storePhoto(m, file, assets) {
+  const blob = await shrink(file, assets ? 900 : 700);
+  if (!blob) throw new Error("img");
+  const old = m.photo;
+  if (assets) { const r = await assets.upload(blob, { type: "image/jpeg" }); m.photo = { id: r.id, url: r.url }; }
+  else { const k = "f_" + uid(); await idb.put(k, blob); localPhotos[k] = URL.createObjectURL(blob); m.photo = { local: k }; }
+  if (old && old.id && assets) assets.delete(old.id).catch(() => {});
+  if (old && old.local) idb.del(old.local).catch(() => {});
+}
+async function saveBatch() {
+  if (!batch) return;
+  const picked = batch.filter((b) => b.mid);
+  if (!picked.length) return;
+  const btn = $("#photoSaveBtn"); if (btn) btn.disabled = true;
+  const assets = window.claude?.use ? await window.claude.use("assets").catch(() => null) : null;
+  // si dos fotos van al mismo aparato, se queda la última
+  const byMachine = new Map(); picked.forEach((b) => byMachine.set(b.mid, b));
+  let ok = 0, fail = 0, i = 0;
+  for (const [mid, b] of byMachine) {
+    i++; if (btn) btn.textContent = "Guardando " + i + " de " + byMachine.size + "…";
+    const m = state.machines.find((x) => x.id === mid); if (!m) continue;
+    try { await storePhoto(m, b.file, assets); ok++; } catch (e) { fail++; }
+  }
+  batch.forEach((b) => URL.revokeObjectURL(b.url)); batch = null;
+  save(); sheetMode = "settings"; renderSheet();
+  toast(fail ? ok + " guardadas, " + fail + " no se pudieron guardar" : ok + (ok === 1 ? " foto guardada" : " fotos guardadas"));
+}
 async function uploadPhoto(m, file) {
   const assets = window.claude?.use ? await window.claude.use("assets") : null;
   photoBusy = true; renderSheet();
@@ -1238,6 +1301,8 @@ async function uploadPhoto(m, file) {
   } finally { photoBusy = false; if (openId === m.id) renderSheet(); }
 }
 sh.addEventListener("change", (e) => {
+  if (e.target.id === "multiPhotoIn") { const fs = Array.from(e.target.files || []).filter((f) => /^image\//.test(f.type) || /\.(jpe?g|png|webp|heic)$/i.test(f.name)); if (fs.length) startBatch(fs); return; }
+  if (e.target.dataset && e.target.dataset.bi != null && batch) { batch[Number(e.target.dataset.bi)].mid = e.target.value; const n = batch.filter((b) => b.mid).length; const sv = $("#photoSaveBtn"); if (sv) { sv.disabled = !n; sv.textContent = n ? "Guardar " + n + (n === 1 ? " foto" : " fotos") : "Elige al menos un aparato"; } return; }
   if (e.target.id === "importIn") { const f = e.target.files && e.target.files[0]; if (f) importBackup(f); return; }
   if (e.target.id === "photoIn") {
     const m = state.machines.find((x) => x.id === openId); const f = e.target.files && e.target.files[0];
@@ -1296,7 +1361,7 @@ connect();
 
 <script>
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js?v=6a842af848").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js?v=0ff394e21c").catch(() => {}));
 }
 try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
 </script>
