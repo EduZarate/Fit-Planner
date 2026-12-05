@@ -13,7 +13,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-<script>window.FP_STANDALONE = true; window.FP_IMPORTS = {"2026-11-28": [{"name": "Remo sentado divergente", "after": "Remo sentado", "zone": "Espalda"}], "2026-11-28b": [{"name": "Jalón al pecho divergente", "after": "Jalón al pecho (agarre cerrado)", "zone": "Espalda"}, {"name": "Abdominales (máquina 2)", "after": "Abdominales (crunch)", "zone": "Core"}], "2026-11-28c": [{"name": "Cruce de poleas (polea alta)", "match": ["Cruce de poleas"], "zone": "Pecho"}, {"name": "Cruce de poleas (polea media)", "after": "Cruce de poleas (polea alta)", "zone": "Pecho"}, {"name": "Cruce de poleas (polea baja)", "after": "Cruce de poleas (polea media)", "zone": "Pecho"}], "2026-12-05": [{"name": "Prensa de piernas 45°", "after": "Prensa de piernas", "zone": "Piernas"}, {"name": "Hack squat", "after": "Prensa de piernas 45°", "zone": "Piernas"}, {"name": "Hiperextensiones (banco)", "after": "Extensión lumbar", "zone": "Espalda"}, {"name": "Curl predicador (banco Scott)", "after": "Curl de bíceps", "zone": "Brazos"}, {"name": "Abdominales en banco declinado", "after": "Abdominales (máquina 2)", "zone": "Core"}, {"name": "Elevación de rodillas (silla romana)", "after": "Abdominales en banco declinado", "zone": "Core"}, {"name": "Polea ajustable (individual)", "zone": "Otros"}]};</script>
+<script>window.FP_STANDALONE = true; window.FP_IMPORTS = {"2026-11-28": [{"name": "Remo sentado divergente", "after": "Remo sentado", "zone": "Espalda"}], "2026-11-28b": [{"name": "Jalón al pecho divergente", "after": "Jalón al pecho (agarre cerrado)", "zone": "Espalda"}, {"name": "Abdominales (máquina 2)", "after": "Abdominales (crunch)", "zone": "Core"}], "2026-11-28c": [{"name": "Cruce de poleas (polea alta)", "match": ["Cruce de poleas"], "zone": "Pecho"}, {"name": "Cruce de poleas (polea media)", "after": "Cruce de poleas (polea alta)", "zone": "Pecho"}, {"name": "Cruce de poleas (polea baja)", "after": "Cruce de poleas (polea media)", "zone": "Pecho"}], "2026-12-05": [{"name": "Prensa de piernas 45°", "after": "Prensa de piernas", "zone": "Piernas"}, {"name": "Hack squat", "after": "Prensa de piernas 45°", "zone": "Piernas"}, {"name": "Hiperextensiones (banco)", "after": "Extensión lumbar", "zone": "Espalda"}, {"name": "Curl predicador (banco Scott)", "after": "Curl de bíceps", "zone": "Brazos"}, {"name": "Abdominales en banco declinado", "after": "Abdominales (máquina 2)", "zone": "Core"}, {"name": "Elevación de rodillas (silla romana)", "after": "Abdominales en banco declinado", "zone": "Core"}, {"name": "Polea ajustable (individual)", "zone": "Otros"}], "2026-12-05b": [{"name": "Remo sentado", "remove": true}]};</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>window.FP_SB_URL = "https://ixxtmrbhnhxvzdbaorst.supabase.co"; window.FP_SB_KEY = "sb_publishable_cDOW27mvyBcxCG6yQv0KGg_qT8yL2X5";</script>
 </head>
@@ -276,7 +276,7 @@ textarea.in { height: auto; min-height: 76px; padding: 10px 12px; resize: vertic
 const ZONES = ["Pecho", "Espalda", "Hombros", "Brazos", "Piernas", "Glúteos", "Core", "Otros"];
 const PRESET = [
   ["Pecho", "Press de pecho"], ["Pecho", "Press inclinado"], ["Pecho", "Contractor (pec deck)"], ["Pecho", "Cruce de poleas (polea alta)"], ["Pecho", "Cruce de poleas (polea media)"], ["Pecho", "Cruce de poleas (polea baja)"],
-  ["Espalda", "Jalón al pecho"], ["Espalda", "Jalón al pecho divergente"], ["Espalda", "Remo sentado"], ["Espalda", "Remo sentado divergente"], ["Espalda", "Remo bajo en polea"], ["Espalda", "Dominadas asistidas"], ["Espalda", "Extensión lumbar"], ["Espalda", "Hiperextensiones (banco)"],
+  ["Espalda", "Jalón al pecho"], ["Espalda", "Jalón al pecho divergente"], ["Espalda", "Remo sentado divergente"], ["Espalda", "Remo bajo en polea"], ["Espalda", "Dominadas asistidas"], ["Espalda", "Extensión lumbar"], ["Espalda", "Hiperextensiones (banco)"],
   ["Hombros", "Press de hombros"], ["Hombros", "Elevaciones laterales"], ["Hombros", "Deltoides posterior"],
   ["Brazos", "Curl de bíceps"], ["Brazos", "Curl predicador (banco Scott)"], ["Brazos", "Extensión de tríceps"], ["Brazos", "Fondos asistidos"], ["Brazos", "Tríceps en polea"],
   ["Piernas", "Prensa de piernas"], ["Piernas", "Prensa de piernas 45°"], ["Piernas", "Hack squat"], ["Piernas", "Extensión de cuádriceps"], ["Piernas", "Curl femoral sentado"], ["Piernas", "Curl femoral tumbado"], ["Piernas", "Gemelos"], ["Piernas", "Sentadilla en multipower"],
@@ -799,6 +799,11 @@ async function pushDb() {
 /* Registros cargados por Claude en la colección "imports" (se aplican una sola vez) */
 function applyItem(it) {
   if (!it || typeof it.name !== "string" || !it.name.trim()) return;
+  if (it.remove) {
+    const d = state.machines.find((x) => x.name === it.name);
+    if (d && !d.hist.length) { state.machines = state.machines.filter((x) => x !== d); if (state.routine) state.routine.ids = state.routine.ids.filter((i) => i !== d.id); }
+    return;
+  }
   const names = [it.name].concat(Array.isArray(it.match) ? it.match : []);
   let m = state.machines.find((x) => names.includes(x.name));
   if (!m) {
@@ -1095,6 +1100,7 @@ function renderSheet() {
       <h4>Ajustes de la máquina</h4>
       <textarea class="in" id="notes" placeholder="Altura del asiento, respaldo, agarre…">${esc(m.notes)}</textarea>
     </div>
+    <button class="btn danger" data-act="delete">${confirmDel ? "Toca otra vez para eliminar “" + esc(m.name) + "”" + (hist.length ? " y su historial" : "") : "🗑 Eliminar este aparato"}</button>
   </div>`;
 }
 function renderSettings() {
@@ -1179,7 +1185,7 @@ sh.addEventListener("click", (e) => {
   if (act === "edit") { sheetMode = "edit"; return renderSheet(); }
   if (act === "delete" && m) {
     if (!confirmDel) { confirmDel = true; return renderSheet(); }
-    state.machines = state.machines.filter((x) => x.id !== m.id); save(); toast("Aparato borrado"); return closeSheet();
+    state.machines = state.machines.filter((x) => x.id !== m.id); if (state.routine) state.routine.ids = state.routine.ids.filter((i) => i !== m.id); save(); toast("Aparato borrado"); return closeSheet();
   }
   if (act === "export") { exportBackup(); return; }
   if (act === "photosave") { saveBatch(); return; }
@@ -1408,7 +1414,7 @@ connect();
 
 <script>
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js?v=3405e1411e").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js?v=88ddd62473").catch(() => {}));
 }
 try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
 </script>
