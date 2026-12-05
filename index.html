@@ -13,7 +13,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-<script>window.FP_STANDALONE = true; window.FP_IMPORTS = {"2026-11-28": [{"name": "Remo sentado divergente", "after": "Remo sentado", "zone": "Espalda"}], "2026-11-28b": [{"name": "Jalón al pecho divergente", "after": "Jalón al pecho (agarre cerrado)", "zone": "Espalda"}, {"name": "Abdominales (máquina 2)", "after": "Abdominales (crunch)", "zone": "Core"}], "2026-11-28c": [{"name": "Cruce de poleas (polea alta)", "match": ["Cruce de poleas"], "zone": "Pecho"}, {"name": "Cruce de poleas (polea media)", "after": "Cruce de poleas (polea alta)", "zone": "Pecho"}, {"name": "Cruce de poleas (polea baja)", "after": "Cruce de poleas (polea media)", "zone": "Pecho"}]};</script>
+<script>window.FP_STANDALONE = true; window.FP_IMPORTS = {"2026-11-28": [{"name": "Remo sentado divergente", "after": "Remo sentado", "zone": "Espalda"}], "2026-11-28b": [{"name": "Jalón al pecho divergente", "after": "Jalón al pecho (agarre cerrado)", "zone": "Espalda"}, {"name": "Abdominales (máquina 2)", "after": "Abdominales (crunch)", "zone": "Core"}], "2026-11-28c": [{"name": "Cruce de poleas (polea alta)", "match": ["Cruce de poleas"], "zone": "Pecho"}, {"name": "Cruce de poleas (polea media)", "after": "Cruce de poleas (polea alta)", "zone": "Pecho"}, {"name": "Cruce de poleas (polea baja)", "after": "Cruce de poleas (polea media)", "zone": "Pecho"}], "2026-12-05": [{"name": "Prensa de piernas 45°", "after": "Prensa de piernas", "zone": "Piernas"}, {"name": "Hack squat", "after": "Prensa de piernas 45°", "zone": "Piernas"}, {"name": "Hiperextensiones (banco)", "after": "Extensión lumbar", "zone": "Espalda"}, {"name": "Curl predicador (banco Scott)", "after": "Curl de bíceps", "zone": "Brazos"}, {"name": "Abdominales en banco declinado", "after": "Abdominales (máquina 2)", "zone": "Core"}, {"name": "Elevación de rodillas (silla romana)", "after": "Abdominales en banco declinado", "zone": "Core"}, {"name": "Polea ajustable (individual)", "zone": "Otros"}]};</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>window.FP_SB_URL = "https://ixxtmrbhnhxvzdbaorst.supabase.co"; window.FP_SB_KEY = "sb_publishable_cDOW27mvyBcxCG6yQv0KGg_qT8yL2X5";</script>
 </head>
@@ -87,7 +87,7 @@ h1 { font-family: var(--font-display); font-weight: 700; font-size: 30px; line-h
 .list { display: grid; gap: 8px; }
 .card { width: 100%; text-align: left; border: 1px solid var(--line); background: var(--surface); border-radius: var(--r); padding: 10px 14px 10px 10px; display: grid; grid-template-columns: 56px 1fr auto; align-items: center; gap: 4px 12px; }
 .thumb { grid-row: 1 / span 2; width: 56px; height: 56px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; overflow: hidden; }
-.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block; }
 .thumb svg { width: 88%; height: 88%; }
 .ico .bd { stroke: var(--accent); fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .ico .hd { fill: var(--accent); }
@@ -100,7 +100,7 @@ h1 { font-family: var(--font-display); font-weight: 700; font-size: 30px; line-h
 .tips { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
 .vidbtn { display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; height: 48px; border-radius: 12px; background: var(--ink); color: var(--bg); font-weight: 600; }
 .hero { width: 100%; aspect-ratio: 4 / 3; max-width: 100%; border-radius: 12px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; overflow: hidden; }
-.hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hero img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .hero svg { width: 150px; height: 150px; }
 .hero.icon { aspect-ratio: auto; height: 170px; }
 .photoacts { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -276,12 +276,12 @@ textarea.in { height: auto; min-height: 76px; padding: 10px 12px; resize: vertic
 const ZONES = ["Pecho", "Espalda", "Hombros", "Brazos", "Piernas", "Glúteos", "Core", "Otros"];
 const PRESET = [
   ["Pecho", "Press de pecho"], ["Pecho", "Press inclinado"], ["Pecho", "Contractor (pec deck)"], ["Pecho", "Cruce de poleas (polea alta)"], ["Pecho", "Cruce de poleas (polea media)"], ["Pecho", "Cruce de poleas (polea baja)"],
-  ["Espalda", "Jalón al pecho"], ["Espalda", "Jalón al pecho divergente"], ["Espalda", "Remo sentado"], ["Espalda", "Remo sentado divergente"], ["Espalda", "Remo bajo en polea"], ["Espalda", "Dominadas asistidas"], ["Espalda", "Extensión lumbar"],
+  ["Espalda", "Jalón al pecho"], ["Espalda", "Jalón al pecho divergente"], ["Espalda", "Remo sentado"], ["Espalda", "Remo sentado divergente"], ["Espalda", "Remo bajo en polea"], ["Espalda", "Dominadas asistidas"], ["Espalda", "Extensión lumbar"], ["Espalda", "Hiperextensiones (banco)"],
   ["Hombros", "Press de hombros"], ["Hombros", "Elevaciones laterales"], ["Hombros", "Deltoides posterior"],
-  ["Brazos", "Curl de bíceps"], ["Brazos", "Extensión de tríceps"], ["Brazos", "Fondos asistidos"], ["Brazos", "Tríceps en polea"],
-  ["Piernas", "Prensa de piernas"], ["Piernas", "Extensión de cuádriceps"], ["Piernas", "Curl femoral sentado"], ["Piernas", "Curl femoral tumbado"], ["Piernas", "Gemelos"], ["Piernas", "Sentadilla en multipower"],
+  ["Brazos", "Curl de bíceps"], ["Brazos", "Curl predicador (banco Scott)"], ["Brazos", "Extensión de tríceps"], ["Brazos", "Fondos asistidos"], ["Brazos", "Tríceps en polea"],
+  ["Piernas", "Prensa de piernas"], ["Piernas", "Prensa de piernas 45°"], ["Piernas", "Hack squat"], ["Piernas", "Extensión de cuádriceps"], ["Piernas", "Curl femoral sentado"], ["Piernas", "Curl femoral tumbado"], ["Piernas", "Gemelos"], ["Piernas", "Sentadilla en multipower"],
   ["Glúteos", "Abductores"], ["Glúteos", "Aductores"], ["Glúteos", "Patada de glúteo"],
-  ["Core", "Abdominales (crunch)"], ["Core", "Abdominales (máquina 2)"], ["Core", "Rotación de torso"]
+  ["Core", "Abdominales (crunch)"], ["Core", "Abdominales (máquina 2)"], ["Core", "Rotación de torso"], ["Core", "Abdominales en banco declinado"], ["Core", "Elevación de rodillas (silla romana)"], ["Otros", "Polea ajustable (individual)"]
 ];
 const LS_KEY = "pesos-aparato-v1";
 /* Ilustraciones propias 64×64: aparato en gris (bastidor, almohadillas, pila de pesas), persona en azul con la posición inicial en tenue y la final en sólido, flecha naranja del movimiento */
@@ -341,6 +341,7 @@ const ICONS = {
   generic: R("m2", 5, 20, 7, 24, 3) + R("m2", 13, 15, 7, 34, 3) + R("m2", 44, 15, 7, 34, 3) + R("m2", 52, 20, 7, 24, 3) + R("m1", 20, 29, 24, 6, 2)
 };
 const ICON_RULES = [
+  ["hiperext", "backext"], ["elevacion de rodillas|declinado", "crunch"],
   ["deltoides posterior|rear delt", "reardelt"], ["jalon|pulldown", "pulldown"], ["fondo|dip", "dips"], ["dominada|pull ?up", "pullup"],
   ["femoral|leg curl", "legcurl"], ["triceps", "triceps"], ["curl|biceps", "curl"], ["remo|row", "row"],
   ["inclin", "incline"], ["hombro|shoulder|militar", "shoulder"], ["lateral", "lateral"],
@@ -1258,7 +1259,21 @@ async function importBackup(file) {
 }
 /* Varias fotos a la vez: cada una se asigna a un aparato */
 let batch = null;
+const PHOTO_ALIAS = [
+  ["diverging lat|jalon.*divergente", "jalon al pecho divergente"], ["diverging seated row|remo.*divergente", "remo sentado divergente"],
+  ["abdominal crunch", "abdominales (crunch)"], ["abdominal", "abdominales (maquina 2)"],
+  ["cable crossover|cruce", "polea media"], ["adjustable pulley|polea ajustable", "polea ajustable"],
+  ["arm curl", "curl de biceps"], ["back extension", "extension lumbar"], ["chest press", "press de pecho"],
+  ["hip abductor", "abductores"], ["hip adductor", "aductores"], ["lat pulldown", "jalon al pecho"],
+  ["leg extension", "extension de cuadriceps"], ["45 degree|45 grados", "prensa de piernas 45"], ["leg press", "prensa de piernas"],
+  ["low row", "remo bajo"], ["prone leg curl", "curl femoral tumbado"], ["seated leg curl", "curl femoral sentado"],
+  ["rear delt", "deltoides posterior"], ["rotary torso", "rotacion de torso"], ["triceps press", "extension de triceps"],
+  ["desclinado|declinado", "banco declinado"], ["hiperext", "hiperextensiones"], ["curl de rodillas", "predicador"],
+  ["elevador vertical", "elevacion de rodillas"], ["hack squat", "hack squat"], ["pectoral fly", "contractor"], ["shoulder press", "press de hombros"]
+];
 function guessMachine(fileName) {
+  const raw = norm(fileName.replace(/\.[a-z0-9]+$/i, "")).replace(/[^a-z0-9]+/g, " ").replace(/\b(aura|magnum)\b/g, "").trim();
+  for (const [re, target] of PHOTO_ALIAS) if (new RegExp(re).test(raw)) { const h = state.machines.find((m) => norm(m.name).includes(target)); if (h) return h.id; }
   const base = norm(fileName.replace(/\.[a-z0-9]+$/i, "")).replace(/[^a-z]+/g, " ").trim();
   if (base.length < 4) return "";
   const hit = state.machines.find((m) => { const n = norm(m.name).replace(/[^a-z]+/g, " ").trim(); return n === base || n.includes(base) || (base.includes(n) && n.length > 5); });
@@ -1393,7 +1408,7 @@ connect();
 
 <script>
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js?v=c067e2f017").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js?v=3405e1411e").catch(() => {}));
 }
 try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
 </script>
